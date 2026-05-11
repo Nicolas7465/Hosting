@@ -1,0 +1,571 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7fc;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #0a2b4b 0%, #1a4a6f 100%);
+    color: white;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+}
+
+.logo h1 span {
+    color: #5bc0ff;
+}
+
+.logo p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #5bc0ff;
+}
+
+/* Hero con imagen de fondo */
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    /* Imagen de fondo - puedes cambiar la URL por cualquier imagen que quieras */
+    background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto parallax */
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* Capa oscura overlay para que el texto se lea bien */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(10, 43, 75, 0.85) 0%, rgba(26, 74, 111, 0.85) 100%);
+    z-index: 1;
+}
+
+/* Contenido del hero (por encima del overlay) */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Animaciones al cargar */
+.animate-text {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.animate-text-delay {
+    animation: fadeInUp 0.8s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botón secundario */
+.btn-secundario {
+    background: transparent;
+    border: 2px solid #5bc0ff;
+    color: white;
+}
+
+.btn-secundario:hover {
+    background: #5bc0ff;
+    color: #0a2b4b;
+    transform: scale(1.05);
+}
+
+/* Responsive para el hero */
+@media (max-width: 768px) {
+    .hero {
+        background-attachment: scroll; /* Mejor para móviles */
+        min-height: 70vh;
+    }
+    
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .hero-buttons .btn {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Servicios */
+.servicios {
+    padding: 60px 0;
+    background: white;
+}
+
+.servicios h2, .catalogo h2, .multimedia h2, .contacto h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #0a2b4b;
+}
+
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.servicio-card {
+    background: #f9f9f9;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    text-align: center;
+}
+
+.servicio-card:hover {
+    transform: translateY(-5px);
+}
+
+.servicio-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.servicio-card h3 {
+    margin: 15px 0 10px;
+    color: #0a2b4b;
+}
+
+.servicio-card p {
+    padding: 0 15px 20px;
+    color: #666;
+}
+
+/* Catálogo */
+.catalogo {
+    padding: 60px 0;
+    background: #eef2f7;
+}
+
+.catalogo-intro {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.producto {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.producto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.producto h3 {
+    margin: 15px 0 10px;
+    color: #0a2b4b;
+    font-size: 1.2rem;
+}
+
+.producto p {
+    padding: 0 15px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.producto .precio {
+    display: block;
+    margin: 12px 0;
+    font-weight: bold;
+    color: #1a4a6f;
+    font-size: 1rem;
+}
+
+.btn-producto {
+    display: inline-block;
+    background: #0a2b4b;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.btn-producto:hover {
+    background: #1a4a6f;
+}
+
+/* Multimedia */
+.multimedia {
+    padding: 60px 0;
+    background: white;
+}
+
+.multimedia-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.galeria h3, .video-demo h3 {
+    margin-bottom: 20px;
+    color: #0a2b4b;
+}
+
+.imagenes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.imagenes img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.imagenes img:hover {
+    transform: scale(1.05);
+}
+
+.video-demo video {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Contacto */
+.contacto {
+    padding: 60px 0;
+    background: #eef2f7;
+}
+
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.info-contacto {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-contacto input, .form-contacto textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.form-contacto button {
+    align-self: flex-start;
+}
+
+/* Footer */
+footer {
+    background: #0a2b4b;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN - PARA MÓVIL Y TABLET */
+/* ============================================ */
+
+/* Tablets (pantallas entre 768px y 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 25px;
+    }
+    
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+    }
+}
+
+/* Móviles y tablets pequeñas (pantallas menores a 768px) */
+@media (max-width: 768px) {
+    /* Header vertical */
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    /* Menú de navegación en fila pero más compacto */
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    
+    nav ul li a {
+        font-size: 0.9rem;
+        padding: 5px 8px;
+    }
+    
+    /* Hero más compacto */
+    .hero {
+        padding: 60px 20px;
+    }
+    
+    .hero h2 {
+        font-size: 1.6rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    /* Botones uno debajo del otro en móvil */
+    .hero .btn {
+        display: block;
+        width: 80%;
+        margin: 10px auto;
+    }
+    
+    .btn-secundario {
+        margin-left: 0;
+    }
+    
+    /* Títulos más pequeños */
+    .servicios h2, .catalogo h2, .multimedia h2, .contacto h2 {
+        font-size: 1.6rem;
+    }
+    
+    /* Grids a una columna */
+    .servicios-grid,
+    .catalogo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* Multimedia: video arriba, galería abajo */
+    .multimedia-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .video-demo {
+        order: -1; /* Video primero en móvil */
+    }
+    
+    /* Contacto: info y formulario en columna */
+    .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .form-contacto button {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Footer */
+    footer p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Móviles muy pequeños (menos de 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+    
+    .logo p {
+        font-size: 0.7rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.4rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .servicios h2, .catalogo h2, .multimedia h2, .contacto h2 {
+        font-size: 1.4rem;
+    }
+    
+    .producto h3 {
+        font-size: 1rem;
+    }
+    
+    .producto p {
+        font-size: 0.8rem;
+    }
+    
+    .galeria h3, .video-demo h3 {
+        font-size: 1.1rem;
+    }
+    
+    .imagenes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .imagenes img {
+        height: 100px;
+    }
+    
+    .info-contacto h3 {
+        font-size: 1.2rem;
+    }
+    
+    .info-contacto p {
+        font-size: 0.8rem;
+    }
+}
