@@ -9,7 +9,9 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: #333;
-    background-color: #f4f7fc;
+    /* Fondo con gradiente dinámico */
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+    min-height: 100vh;
 }
 
 .container {
@@ -18,7 +20,7 @@ body {
     padding: 0 20px;
 }
 
-/* Header */
+/* Header mejorado */
 header {
     background: linear-gradient(135deg, #0a2b4b 0%, #1a4a6f 100%);
     color: white;
@@ -26,7 +28,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
 }
 
 .header-container {
@@ -38,6 +40,11 @@ header {
 
 .logo h1 {
     font-size: 1.8rem;
+    transition: transform 0.3s;
+}
+
+.logo h1:hover {
+    transform: scale(1.02);
 }
 
 .logo h1 span {
@@ -59,14 +66,18 @@ nav ul li a {
     color: white;
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.3s;
+    transition: all 0.3s;
+    padding: 8px 12px;
+    border-radius: 25px;
 }
 
 nav ul li a:hover {
     color: #5bc0ff;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
 }
 
-/* Hero con imagen de fondo */
+/* Hero con imagen de fondo (ya lo tienes) */
 .hero {
     position: relative;
     min-height: 90vh;
@@ -75,27 +86,24 @@ nav ul li a:hover {
     justify-content: center;
     text-align: center;
     color: white;
-    /* Imagen de fondo - puedes cambiar la URL por cualquier imagen que quieras */
     background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=80');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* Efecto parallax */
+    background-attachment: fixed;
     background-repeat: no-repeat;
     overflow: hidden;
 }
 
-/* Capa oscura overlay para que el texto se lea bien */
 .hero-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(10, 43, 75, 0.85) 0%, rgba(26, 74, 111, 0.85) 100%);
+    background: linear-gradient(135deg, rgba(10, 43, 75, 0.88) 0%, rgba(26, 74, 111, 0.88) 100%);
     z-index: 1;
 }
 
-/* Contenido del hero (por encima del overlay) */
 .hero-content {
     position: relative;
     z-index: 2;
@@ -123,7 +131,7 @@ nav ul li a:hover {
     flex-wrap: wrap;
 }
 
-/* Animaciones al cargar */
+/* Animaciones */
 .animate-text {
     animation: fadeInUp 0.8s ease-out;
 }
@@ -144,7 +152,317 @@ nav ul li a:hover {
     }
 }
 
-/* Botón secundario */
+/* ============================================ */
+/* SERVICIOS - Tarjetas modernas con vidrio */
+/* ============================================ */
+.servicios {
+    padding: 80px 0;
+    background: transparent;
+}
+
+.servicios h2, .catalogo h2, .multimedia h2, .contacto h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #0a2b4b;
+    position: relative;
+}
+
+.servicios h2:after, .catalogo h2:after, .multimedia h2:after, .contacto h2:after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #5bc0ff, #0a2b4b);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+/* Tarjetas estilo vidrio (glassmorphism) */
+.servicio-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.servicio-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    background: white;
+}
+
+.servicio-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.servicio-card:hover img {
+    transform: scale(1.05);
+}
+
+.servicio-card h3 {
+    margin: 20px 0 10px;
+    color: #0a2b4b;
+    font-size: 1.4rem;
+}
+
+.servicio-card p {
+    padding: 0 20px 25px;
+    color: #555;
+}
+
+/* ============================================ */
+/* CATÁLOGO - Tarjetas con efecto flotante */
+/* ============================================ */
+.catalogo {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #eef2f7 0%, #e8edf2 100%);
+}
+
+.catalogo-intro {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 1.2rem;
+    color: #0a2b4b;
+}
+
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+}
+
+.producto {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+    padding-bottom: 25px;
+    position: relative;
+}
+
+.producto:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.producto::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #5bc0ff, #0a2b4b);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+}
+
+.producto:hover::before {
+    transform: scaleX(1);
+}
+
+.producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.producto:hover img {
+    transform: scale(1.08);
+}
+
+.producto h3 {
+    margin: 20px 0 10px;
+    color: #0a2b4b;
+    font-size: 1.25rem;
+}
+
+.producto p {
+    padding: 0 20px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.producto .precio {
+    display: block;
+    margin: 15px 0;
+    font-weight: bold;
+    color: #1a4a6f;
+    font-size: 1rem;
+}
+
+.btn-producto {
+    display: inline-block;
+    background: linear-gradient(135deg, #0a2b4b, #1a4a6f);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.btn-producto:hover {
+    background: linear-gradient(135deg, #1a4a6f, #0a2b4b);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(10, 43, 75, 0.3);
+}
+
+/* ============================================ */
+/* MULTIMEDIA */
+/* ============================================ */
+.multimedia {
+    padding: 80px 0;
+    background: transparent;
+}
+
+.multimedia-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.galeria h3, .video-demo h3 {
+    margin-bottom: 25px;
+    color: #0a2b4b;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+.imagenes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.imagenes img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.imagenes img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.video-demo iframe {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ============================================ */
+/* CONTACTO */
+/* ============================================ */
+.contacto {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #eef2f7 0%, #e8edf2 100%);
+}
+
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.info-contacto {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.info-contacto:hover {
+    transform: translateY(-5px);
+}
+
+.info-contacto h3 {
+    color: #0a2b4b;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.info-contacto p {
+    margin: 12px 0;
+    font-size: 1rem;
+}
+
+.form-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-contacto input, .form-contacto textarea {
+    padding: 15px;
+    border: 2px solid #e0e4e8;
+    border-radius: 15px;
+    font-family: inherit;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.form-contacto input:focus, .form-contacto textarea:focus {
+    outline: none;
+    border-color: #5bc0ff;
+    box-shadow: 0 0 0 3px rgba(91, 192, 255, 0.2);
+}
+
+.mensaje-exito {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Botones generales */
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #5bc0ff, #3aa8e8);
+    color: #0a2b4b;
+    padding: 14px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(91, 192, 255, 0.4);
+    background: linear-gradient(135deg, #3aa8e8, #5bc0ff);
+}
+
 .btn-secundario {
     background: transparent;
     border: 2px solid #5bc0ff;
@@ -154,13 +472,44 @@ nav ul li a:hover {
 .btn-secundario:hover {
     background: #5bc0ff;
     color: #0a2b4b;
-    transform: scale(1.05);
 }
 
-/* Responsive para el hero */
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #0a2b4b, #061e33);
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* ============================================ */
+/* RESPONSIVE */
+/* ============================================ */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 25px;
+    }
+    
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+}
+
 @media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    
     .hero {
-        background-attachment: scroll; /* Mejor para móviles */
+        background-attachment: scroll;
         min-height: 70vh;
     }
     
@@ -178,353 +527,37 @@ nav ul li a:hover {
         gap: 15px;
     }
     
-    .hero-buttons .btn {
-        width: 80%;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero h2 {
-        font-size: 1.5rem;
-    }
-    
-    .hero p {
-        font-size: 0.9rem;
-    }
-}
-
-/* Servicios */
-.servicios {
-    padding: 60px 0;
-    background: white;
-}
-
-.servicios h2, .catalogo h2, .multimedia h2, .contacto h2 {
-    text-align: center;
-    font-size: 2rem;
-    margin-bottom: 40px;
-    color: #0a2b4b;
-}
-
-.servicios-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-}
-
-.servicio-card {
-    background: #f9f9f9;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
-    text-align: center;
-}
-
-.servicio-card:hover {
-    transform: translateY(-5px);
-}
-
-.servicio-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.servicio-card h3 {
-    margin: 15px 0 10px;
-    color: #0a2b4b;
-}
-
-.servicio-card p {
-    padding: 0 15px 20px;
-    color: #666;
-}
-
-/* Catálogo */
-.catalogo {
-    padding: 60px 0;
-    background: #eef2f7;
-}
-
-.catalogo-intro {
-    text-align: center;
-    margin-bottom: 40px;
-    font-size: 1.1rem;
-    color: #555;
-}
-
-.catalogo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-}
-
-.producto {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
-    text-align: center;
-    padding-bottom: 20px;
-}
-
-.producto:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
-
-.producto img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-.producto h3 {
-    margin: 15px 0 10px;
-    color: #0a2b4b;
-    font-size: 1.2rem;
-}
-
-.producto p {
-    padding: 0 15px;
-    color: #666;
-    font-size: 0.9rem;
-}
-
-.producto .precio {
-    display: block;
-    margin: 12px 0;
-    font-weight: bold;
-    color: #1a4a6f;
-    font-size: 1rem;
-}
-
-.btn-producto {
-    display: inline-block;
-    background: #0a2b4b;
-    color: white;
-    padding: 8px 20px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: background 0.3s;
-}
-
-.btn-producto:hover {
-    background: #1a4a6f;
-}
-
-/* Multimedia */
-.multimedia {
-    padding: 60px 0;
-    background: white;
-}
-
-.multimedia-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.galeria h3, .video-demo h3 {
-    margin-bottom: 20px;
-    color: #0a2b4b;
-}
-
-.imagenes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 15px;
-}
-
-.imagenes img {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 8px;
-    transition: transform 0.3s;
-}
-
-.imagenes img:hover {
-    transform: scale(1.05);
-}
-
-.video-demo video {
-    width: 100%;
-    max-width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-}
-
-/* Contacto */
-.contacto {
-    padding: 60px 0;
-    background: #eef2f7;
-}
-
-.contacto-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.info-contacto {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.form-contacto {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.form-contacto input, .form-contacto textarea {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-family: inherit;
-}
-
-.form-contacto button {
-    align-self: flex-start;
-}
-
-/* Footer */
-footer {
-    background: #0a2b4b;
-    color: white;
-    text-align: center;
-    padding: 30px 0;
-}
-
-/* ============================================ */
-/* RESPONSIVE DESIGN - PARA MÓVIL Y TABLET */
-/* ============================================ */
-
-/* Tablets (pantallas entre 768px y 1024px) */
-@media (max-width: 1024px) {
-    .container {
-        padding: 0 25px;
-    }
-    
-    .hero h2 {
-        font-size: 2.2rem;
-    }
-    
-    .hero p {
-        font-size: 1.1rem;
-    }
-}
-
-/* Móviles y tablets pequeñas (pantallas menores a 768px) */
-@media (max-width: 768px) {
-    /* Header vertical */
-    .header-container {
-        flex-direction: column;
-        text-align: center;
-        gap: 15px;
-    }
-    
-    .logo h1 {
-        font-size: 1.5rem;
-    }
-    
-    /* Menú de navegación en fila pero más compacto */
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-    
-    nav ul li a {
-        font-size: 0.9rem;
-        padding: 5px 8px;
-    }
-    
-    /* Hero más compacto */
-    .hero {
-        padding: 60px 20px;
-    }
-    
-    .hero h2 {
-        font-size: 1.6rem;
-    }
-    
-    .hero p {
-        font-size: 1rem;
-    }
-    
-    /* Botones uno debajo del otro en móvil */
-    .hero .btn {
-        display: block;
-        width: 80%;
-        margin: 10px auto;
-    }
-    
-    .btn-secundario {
-        margin-left: 0;
-    }
-    
-    /* Títulos más pequeños */
     .servicios h2, .catalogo h2, .multimedia h2, .contacto h2 {
-        font-size: 1.6rem;
+        font-size: 1.8rem;
     }
     
-    /* Grids a una columna */
     .servicios-grid,
     .catalogo-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
     }
     
-    /* Multimedia: video arriba, galería abajo */
     .multimedia-grid {
         grid-template-columns: 1fr;
         gap: 30px;
     }
     
     .video-demo {
-        order: -1; /* Video primero en móvil */
+        order: -1;
     }
     
-    /* Contacto: info y formulario en columna */
     .contacto-grid {
         grid-template-columns: 1fr;
-        gap: 25px;
-    }
-    
-    .form-contacto button {
-        width: 100%;
-        text-align: center;
-    }
-    
-    /* Footer */
-    footer p {
-        font-size: 0.8rem;
+        gap: 30px;
     }
 }
 
-/* Móviles muy pequeños (menos de 480px) */
 @media (max-width: 480px) {
     .container {
         padding: 0 15px;
     }
     
-    .logo h1 {
-        font-size: 1.3rem;
-    }
-    
-    .logo p {
-        font-size: 0.7rem;
-    }
-    
     .hero h2 {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
     }
     
     .hero p {
@@ -532,40 +565,24 @@ footer {
     }
     
     .btn {
-        padding: 10px 20px;
+        padding: 10px 25px;
         font-size: 0.9rem;
     }
     
-    .servicios h2, .catalogo h2, .multimedia h2, .contacto h2 {
-        font-size: 1.4rem;
-    }
-    
-    .producto h3 {
-        font-size: 1rem;
-    }
-    
-    .producto p {
-        font-size: 0.8rem;
-    }
-    
-    .galeria h3, .video-demo h3 {
+    .servicio-card h3, .producto h3 {
         font-size: 1.1rem;
     }
     
     .imagenes {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
     }
-    
-    .imagenes img {
-        height: 100px;
-    }
-    
-    .info-contacto h3 {
-        font-size: 1.2rem;
-    }
-    
-    .info-contacto p {
-        font-size: 0.8rem;
-    }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #1a2a3a;
+    /* Fondo con gradiente azul profundo moderno */
+    background: linear-gradient(135deg, #1bb9d4 0%, #3699db 100%);
+    min-height: 100vh;
 }
